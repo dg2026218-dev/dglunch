@@ -1,10 +1,53 @@
-좋아! 이어서 고쳐 줘.
-- 메뉴 이름 왼쪽에 메뉴 그림을 보여 줘. 메뉴별 그림 주소는 아래와 같아.
-  - 친환경잡곡밥: https://greatsong.github.io/screens/meal/d/c53d23e437.webp
-  - 꿀호떡: https://greatsong.github.io/screens/meal/d/59b516dc57.webp
-  - 설렁탕: https://greatsong.github.io/screens/meal/d/5e8289afa5.webp
-  - 고등어무조림: https://greatsong.github.io/screens/meal/d/99642e7234.webp
-  - 시금치나물: https://greatsong.github.io/screens/meal/d/84e0a53dd7.webp
-  - 미트볼데리야끼볶음: https://greatsong.github.io/screens/meal/d/9a1ecd6e01.webp
-  - 배추김치: https://greatsong.github.io/screens/meal/d/5c64fa15e3.webp
-- 하트 버튼은 그대로 두고, main.py 전체 코드를 한 번에 줘.
+# main.py
+# '두근두근 급식실' 스트림릿 앱 (메뉴 그림 + 떨어지는 이모티콘 배경 버전)
+# 실행 방법(내 컴퓨터): streamlit run main.py
+
+import random
+import streamlit as st
+
+# 1. 페이지 기본 설정 (브라우저 탭에 보이는 제목과 아이콘)
+st.set_page_config(page_title="두근두근 급식실", page_icon="🍱")
+
+# 2. 떨어뜨릴 이모티콘 목록
+# 여기에 있는 이모티콘을 바꾸거나 추가하면 떨어지는 그림이 달라져요.
+falling_emojis = ["🍙", "🍲", "❤️", "🍚", "🥗", "😋"]
+
+# 3. 떨어지는 이모티콘 개수
+emoji_count = 25
+
+# 4. 이모티콘마다 위치, 크기, 속도를 정해서 HTML 만들기
+# random.Random(1)처럼 '씨앗(seed)'을 정해 두면 매번 같은 값이 나와요.
+# (버튼을 눌러 화면이 새로고침돼도 이모티콘이 갑자기 바뀌지 않게 하려는 거예요.)
+rng = random.Random(1)
+emoji_html = ""
+for i in range(emoji_count):
+    emoji = rng.choice(falling_emojis)       # 이모티콘 하나 고르기
+    left = rng.randint(0, 100)               # 가로 위치 (0~100%)
+    size = rng.randint(20, 45)               # 글자 크기 (px)
+    duration = rng.randint(6, 14)            # 떨어지는 데 걸리는 시간 (초)
+    delay = rng.randint(0, 10)               # 시작 전 기다리는 시간 (초)
+    emoji_html += (
+        f"<span class='fall' style='left:{left}%; font-size:{size}px; "
+        f"animation-duration:{duration}s; animation-delay:-{delay}s;'>{emoji}</span>"
+    )
+
+# 5. CSS로 떨어지는 움직임(애니메이션)과 메뉴 그림 스타일 만들기
+css = """
+<style>
+.stApp {
+    background-color: #fff8f0;      /* 연한 크림색 배경 */
+}
+.fall-box {
+    position: fixed;                /* 화면에 고정 */
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    overflow: hidden;
+    pointer-events: none;           /* 이모티콘이 버튼 클릭을 방해하지 않게 해요 */
+    z-index: 0;
+}
+.fall {
+    position: absolute;
+    top: -10vh;
+    opacity: 0.6;
+    animation-name: fall-down;
+    anim
