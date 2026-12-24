@@ -5,9 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>두근두근 급식실</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 24px auto; padding: 0 16px; }
-    .row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; }
-    button { font-size: 16px; padding: 6px 14px; border-radius: 8px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 24px auto; padding: 0 16px; background: #fff6f0; color: #4a2c2a; }
+    h1 { text-align: center; color: #ff5c7a; font-size: 32px; margin-bottom: 8px; }
+    h1::before { content: "🍱 "; }
+    #info { text-align: center; background: #ffe3e8; padding: 12px; border-radius: 12px; line-height: 1.5; word-break: keep-all; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; margin: 12px 0; background: #fff; border-radius: 16px; box-shadow: 0 4px 12px rgba(255, 92, 122, 0.15); }
+    .row span { font-size: 18px; font-weight: 600; }
+    button { flex-shrink: 0; min-width: 76px; font-size: 16px; padding: 8px 14px; border-radius: 999px; border: 2px solid #ff8fa3; background: #fff; color: #e63e62; cursor: pointer; transition: transform 0.15s, background 0.15s; }
+    button:hover { background: #ffe3e8; transform: scale(1.08); }
+    button:active { transform: scale(0.92); }
   </style>
 </head>
 <body>
