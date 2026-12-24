@@ -6,15 +6,28 @@
   <title>두근두근 급식실</title>
   <style>
     * { box-sizing: border-box; }
-    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 24px auto; padding: 0 16px; background: #fff6f0; color: #4a2c2a; }
-    h1 { text-align: center; color: #ff5c7a; font-size: 32px; margin-bottom: 8px; }
-    h1::before { content: "🍱 "; }
-    #info { text-align: center; background: #ffe3e8; padding: 12px; border-radius: 12px; line-height: 1.5; word-break: keep-all; }
-    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; margin: 12px 0; background: #fff; border-radius: 16px; box-shadow: 0 4px 12px rgba(255, 92, 122, 0.15); }
-    .row span { font-size: 18px; font-weight: 600; }
-    button { flex-shrink: 0; min-width: 76px; font-size: 16px; padding: 8px 14px; border-radius: 999px; border: 2px solid #ff8fa3; background: #fff; color: #e63e62; cursor: pointer; transition: transform 0.15s, background 0.15s; }
-    button:hover { background: #ffe3e8; transform: scale(1.08); }
-    button:active { transform: scale(0.92); }
+    html { background: #0a0507; }
+    body { font-family: "Gungsuh", "Batang", serif; max-width: 600px; margin: 24px auto; padding: 0 16px; color: #d8cfcf; }
+    h1 { text-align: center; color: #c1121f; font-size: 34px; margin-bottom: 8px; text-shadow: 0 0 8px #ff0000, 0 4px 2px #3b0000; animation: flicker 3s infinite; }
+    h1::before { content: "👻 "; }
+    h1::after { content: " 🕯️"; }
+    #info { text-align: center; background: #170a0d; border: 1px dashed #6a040f; padding: 12px; line-height: 1.6; word-break: keep-all; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; margin: 12px 0; background: linear-gradient(135deg, #1c0f12, #0f0a0c); border: 1px solid #3d1016; border-left: 5px solid #9d0208; border-radius: 4px; box-shadow: 0 0 14px rgba(157, 2, 8, 0.35); }
+    .row span { font-size: 18px; }
+    button { flex-shrink: 0; min-width: 76px; font-size: 16px; padding: 8px 14px; border-radius: 4px; border: 1px solid #9d0208; background: #000; color: #ff4d4d; cursor: pointer; }
+    button:hover { background: #3b0000; box-shadow: 0 0 14px #ff0000; animation: shake 0.3s infinite; }
+
+    /* 제목이 깜빡이는 효과 */
+    @keyframes flicker {
+      0%, 90%, 94%, 100% { opacity: 1; }
+      92%, 96% { opacity: 0.3; }
+    }
+    /* 버튼이 떨리는 효과 */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-2px) rotate(-2deg); }
+      75% { transform: translateX(2px) rotate(2deg); }
+    }
   </style>
 </head>
 <body>
@@ -99,7 +112,7 @@
         const name = document.createElement("span");
         name.textContent = menu;
         const button = document.createElement("button");
-        button.textContent = `❤️ ${hearts ? hearts[menu] : "…"}`;
+        button.textContent = `🩸 ${hearts ? hearts[menu] : "…"}`;
         button.onclick = async () => {
           const result = await callSheet({ date: meal.day, menu: menu });   // 1. 저장
           if (result.ok) await loadHearts(meal);                            // 2. 다시 읽기
